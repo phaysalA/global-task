@@ -1,0 +1,41 @@
+export const locale = {
+  roster: {
+    title: 'Mijn rooster',
+    room: 'Room',
+    loading: 'Loading schedule...',
+    errorTitle: 'Could not load schedule',
+    errorMessage: 'Something went wrong while fetching your schedule.',
+    retry: 'Try again',
+    emptyTitle: 'No shifts scheduled',
+    emptyMessage: 'You have no shifts for this day.',
+  },
+  tabs: {
+    home: 'Home',
+    rooster: 'Rooster',
+    publications: 'Publications',
+    profile: 'Profile',
+  },
+  publications: {
+    loading: 'Loading publications...',
+    errorTitle: 'Could not load publications',
+    errorMessage: 'Something went wrong while fetching publications.',
+    retry: 'Try again',
+    emptyTitle: 'No publications',
+    emptyMessage: 'There are currently no publications available.',
+  },
+  profile: {
+    loading: 'Loading profile...',
+    errorTitle: 'Could not load profile',
+    errorMessage: 'Something went wrong while fetching your profile.',
+    retry: 'Try again',
+  },
+  days: {
+    monday: 'Mon',
+    tuesday: 'Tue',
+    wednesday: 'Wed',
+    thursday: 'Thu',
+    friday: 'Fri',
+    saturday: 'Sat',
+    sunday: 'Sun',
+  },
+} as const;
