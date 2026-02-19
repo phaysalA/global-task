@@ -92,10 +92,16 @@ export const DateSelector = ({
         const weekDates = getWeekDates(dates, weekIndex);
 
         return (
-          <View key={weekIndex} style={[styles.weekContainer, { width }]}>
+          <View
+            key={weekIndex}
+            style={[
+              styles.weekContainer,
+              { width, borderBottomColor: c.bgColorGrey },
+            ]}
+          >
             {weekDates.map((item, index) => {
               const isSelected = item.date === selectedDate;
-              const hasEvents = item.hasEvents ?? true;
+              const hasEvents = item.hasEvents ?? false;
 
               return (
                 <TouchableOpacity
@@ -106,7 +112,8 @@ export const DateSelector = ({
                     { width: itemWidth },
                     isSelected && {
                       backgroundColor: c.bgSecondary,
-                      borderRadius: borderRadius.full,
+                      borderRadius: itemWidth / 2,
+                      overflow: 'hidden',
                     },
                   ]}
                 >
@@ -116,9 +123,11 @@ export const DateSelector = ({
                       {
                         width: dateCircleSize,
                         height: dateCircleSize,
+                        borderRadius: dateCircleSize / 2,
                       },
                       isSelected && {
                         backgroundColor: c.accentPurple,
+                        borderRadius: dateCircleSize / 2,
                       },
                     ]}
                   >
@@ -166,19 +175,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     paddingVertical: spacing.lg,
+    borderBottomWidth: 2,
   },
   dateItem: {
     alignItems: 'center',
     paddingVertical: spacing.lg,
   },
   dateCircle: {
-    borderRadius: borderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
   eventIndicator: {
-    width: 6,
-    height: 6,
+    width: 8,
+    height: 8,
     borderRadius: borderRadius.full,
     marginTop: spacing.sm,
   },

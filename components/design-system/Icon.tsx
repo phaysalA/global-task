@@ -10,6 +10,8 @@ import {
   CaretRightIcon,
   CaretUpIcon,
   CheckIcon,
+  ClockIcon,
+  DoorIcon,
   GearSixIcon,
   HouseIcon,
   ListIcon,
@@ -19,6 +21,17 @@ import {
   DotsThreeVerticalIcon,
   type IconProps as PhosphorIconProps,
 } from 'phosphor-react-native';
+
+import CalendarCustom from '@/assets/icons/calendar.svg';
+import CalendarSelectedCustom from '@/assets/icons/calendar-selected.svg';
+import ClockCustom from '@/assets/icons/clock.svg';
+import HomeCustom from '@/assets/icons/home.svg';
+import HomeSelectedCustom from '@/assets/icons/home-selected.svg';
+import ProfileCustom from '@/assets/icons/profile.svg';
+import UserSelectedCustom from '@/assets/icons/user-selected.svg';
+import PublicationsCustom from '@/assets/icons/publications.svg';
+import PublicationsSelectedCustom from '@/assets/icons/publications-selected.svg';
+import RoomsCustom from '@/assets/icons/rooms.svg';
 
 import { spacing } from '@/constants/spacing';
 
@@ -31,6 +44,8 @@ const availableIcons = {
   CaretRight: CaretRightIcon,
   CaretUp: CaretUpIcon,
   Check: CheckIcon,
+  Clock: ClockIcon,
+  Door: DoorIcon,
   GearSix: GearSixIcon,
   House: HouseIcon,
   List: ListIcon,
@@ -38,6 +53,16 @@ const availableIcons = {
   UserCircle: UserCircleIcon,
   DotsThreeVertical: DotsThreeVerticalIcon,
   X: XIcon,
+  CalendarCustom,
+  CalendarSelectedCustom,
+  ClockCustom,
+  HomeCustom,
+  HomeSelectedCustom,
+  ProfileCustom,
+  UserSelectedCustom,
+  PublicationsCustom,
+  PublicationsSelectedCustom,
+  RoomsCustom,
 };
 
 type IconName = keyof typeof availableIcons;

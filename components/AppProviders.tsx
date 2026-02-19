@@ -24,13 +24,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
-          <BottomSheetModalProvider>
-            <KeyboardProvider>
-              <ThemeProvider>
+          <ThemeProvider>
+            <BottomSheetModalProvider>
+              <KeyboardProvider>
                 <ModalProvider stack={modalStack}>{children}</ModalProvider>
-              </ThemeProvider>
-            </KeyboardProvider>
-          </BottomSheetModalProvider>
+              </KeyboardProvider>
+            </BottomSheetModalProvider>
+          </ThemeProvider>
         </GestureHandlerRootView>
       </SafeAreaProvider>
     </QueryClientProvider>

@@ -1,4 +1,4 @@
-import { DateItem } from '@/constants/mockData';
+import { DateItem, mockTimeSlotsByDate } from '@/constants/mockData';
 
 const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -16,7 +16,7 @@ export const generateDatesForMonth = (
     dates.push({
       date: day,
       day: DAYS_SHORT[dayOfWeek],
-      hasEvents: false,
+      hasEvents: mockTimeSlotsByDate[day] !== undefined,
     });
   }
 

@@ -9,6 +9,15 @@ export const locale = {
     emptyTitle: 'No shifts scheduled',
     emptyMessage: 'You have no shifts for this day.',
   },
+  shiftDetails: {
+    title: 'Shift Details',
+    description: 'Beschrijving',
+    service: 'Dienst',
+    rooms: 'Kamers',
+    team: 'Team',
+    notices: 'Notities',
+    noticesCount: 'notities',
+  },
   tabs: {
     home: 'Home',
     rooster: 'Rooster',

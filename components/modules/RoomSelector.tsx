@@ -14,7 +14,9 @@ export const RoomSelector = ({ room, onPress }: RoomSelectorProps) => {
   const { c } = useThemeStyle();
 
   return (
-    <View style={[styles.borderContainer, { borderBottomColor: c.borderGrey }]}>
+    <View
+      style={[styles.borderContainer, { borderBottomColor: c.bgColorGrey }]}
+    >
       <TouchableOpacity style={[styles.container]} onPress={onPress}>
         <Text.Body1 style={{ color: c.textPrimary }}>{room}</Text.Body1>
         <IconBox
@@ -35,5 +37,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.lg,
     paddingHorizontal: spacing.lg,
   },
-  borderContainer: { borderBottomWidth: 1 },
+  borderContainer: { borderBottomWidth: 2 },
 });

@@ -1,5 +1,10 @@
 import React from 'react';
-import { View, StyleSheet, useWindowDimensions } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  useWindowDimensions,
+  ImageSourcePropType,
+} from 'react-native';
 
 import { Text } from '../design-system';
 import { useThemeStyle } from '../theme/useThemeStyle';
@@ -12,23 +17,30 @@ type Shift = {
   timeRange: string;
   userName: string;
   userRole: string;
-  avatarUrl?: string;
+  avatarUrl?: ImageSourcePropType;
   variant?: 'blue' | 'orange';
 };
 
 type TimeSlotProps = {
   time: string;
   shift?: Shift;
+  slotHeight?: number;
+  onShiftPress?: (shift: Shift) => void;
 };
 
-export const TimeSlot = ({ time, shift }: TimeSlotProps) => {
+export const TimeSlot = ({
+  time,
+  shift,
+  slotHeight,
+  onShiftPress,
+}: TimeSlotProps) => {
   const { c } = useThemeStyle();
   const { height } = useWindowDimensions();
 
-  const slotHeight = Math.max(50, height * 0.08);
+  const calculatedSlotHeight = slotHeight || Math.max(50, height * 0.08);
 
   return (
-    <View style={[styles.container, { minHeight: slotHeight }]}>
+    <View style={[styles.container, { height: calculatedSlotHeight }]}>
       <View style={styles.timeContainer}>
         <Text.Body2 style={{ color: c.textTertiary }}>{time}</Text.Body2>
       </View>
@@ -37,7 +49,9 @@ export const TimeSlot = ({ time, shift }: TimeSlotProps) => {
           style={[styles.gridLine, { borderTopColor: c.borderSecondary }]}
         />
         <View style={styles.shiftContainer}>
-          {shift && <ShiftCard {...shift} />}
+          {shift && (
+            <ShiftCard shift={shift} onPress={() => onShiftPress?.(shift)} />
+          )}
         </View>
       </View>
     </View>

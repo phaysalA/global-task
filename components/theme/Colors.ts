@@ -54,6 +54,7 @@ export const colors = {
   },
   border: {
     grey: '#E5E7EB',
+    dividerGrey: '#D9E5F2',
   },
 } as const;
 
@@ -87,6 +88,7 @@ export const Colors = {
     borderBrand: colors.primary[400],
     borderError: colors.system.error500,
     borderGrey: colors.border.grey,
+    borderDividerGrey: colors.border.dividerGrey,
 
     // Icons
     iconPrimary: colors.greyscales[900],
@@ -128,6 +130,7 @@ export const Colors = {
     borderBrand: colors.primary[500],
     borderError: colors.system.error500,
     borderGrey: colors.border.grey,
+    borderDividerGrey: colors.border.dividerGrey,
 
     iconPrimary: colors.base.white,
     iconSecondary: colors.greyscales[400],

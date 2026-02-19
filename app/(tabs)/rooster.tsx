@@ -1,11 +1,15 @@
-import React, { useState, useMemo } from 'react';
-import { View, StyleSheet, ScrollView } from 'react-native';
+import React, { useState, useMemo, useRef } from 'react';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  useWindowDimensions,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useModal } from 'react-native-modalfy';
 
 import {
   Text,
-  Icon,
   IconBox,
   LoadingState,
   ErrorState,
@@ -15,15 +19,24 @@ import { useThemeStyle } from '@/components/theme/useThemeStyle';
 import { DateSelector } from '@/components/modules/DateSelector';
 import { RoomSelector } from '@/components/modules/RoomSelector';
 import { TimeGrid } from '@/components/modules/TimeGrid';
+import {
+  ShiftDetailsBottomSheet,
+  type ShiftDetailsBottomSheetRef,
+} from '@/components/modules/ShiftDetailsBottomSheet';
 import { ModalStackParams } from '@/components/modals';
-import { borderRadius, spacing } from '@/constants/spacing';
+import { spacing } from '@/constants/spacing';
 import { locale } from '@/constants/locale';
-import { mockTimeSlotsByDate } from '../../constants/mockData';
+import {
+  mockTimeSlotsByDate,
+  type Shift,
+  type ShiftDetailsData,
+} from '../../constants/mockData';
 import {
   generateDatesForMonth,
   getCurrentMonthYear,
   getCurrentDay,
 } from '@/utils/dateUtils';
+import { calculateCurrentTimePosition } from '@/utils/timeUtils';
 
 type LoadingStatus = 'idle' | 'loading' | 'error' | 'success';
 
@@ -31,11 +44,15 @@ export default function RosterScreen() {
   const { c } = useThemeStyle();
   const { openModal } = useModal<ModalStackParams>();
   const { month: currentMonth, year: currentYear } = getCurrentMonthYear();
+  const { height } = useWindowDimensions();
+  const bottomSheetRef = useRef<ShiftDetailsBottomSheetRef>(null);
 
   const [selectedDate, setSelectedDate] = useState(getCurrentDay());
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [status, setStatus] = useState<LoadingStatus>('success');
+  const [selectedShiftDetails, setSelectedShiftDetails] =
+    useState<ShiftDetailsData | null>(null);
 
   const dates = useMemo(
     () => generateDatesForMonth(selectedMonth, selectedYear),
@@ -43,6 +60,9 @@ export default function RosterScreen() {
   );
 
   const shifts = mockTimeSlotsByDate[selectedDate] || [];
+
+  const slotHeight = Math.max(110, height * 0.14);
+  const initialScrollY = calculateCurrentTimePosition(6, 22, slotHeight);
 
   const handleRetry = () => {
     setStatus('loading');
@@ -61,6 +81,36 @@ export default function RosterScreen() {
       selectedYear,
       onSelectMonth: handleMonthSelect,
     });
+  };
+
+  const handleShiftPress = (shift: Shift) => {
+    const shiftDetails: ShiftDetailsData = {
+      timeRange: shift.timeRange,
+      date: `${selectedDate}-${(selectedMonth + 1).toString().padStart(2, '0')}-${selectedYear}`,
+      description:
+        shift.description ||
+        'Dit is een kamer voor gesprekken tussen chirurgische artsen en patiënten over',
+      service: shift.service || {
+        time: shift.timeRange,
+        room: 'Verkoeverruimte',
+      },
+      team: shift.team || [
+        {
+          id: '1',
+          name: shift.userName,
+          timeRange: shift.timeRange,
+          variant: shift.variant,
+        },
+      ],
+      notices: shift.notices || [],
+    };
+
+    setSelectedShiftDetails(shiftDetails);
+    bottomSheetRef.current?.show();
+  };
+
+  const handleCloseBottomSheet = () => {
+    bottomSheetRef.current?.hide();
   };
 
   const renderContent = () => {
@@ -93,8 +143,9 @@ export default function RosterScreen() {
       <ScrollView
         style={[styles.scrollView, { backgroundColor: c.bgPrimary }]}
         showsVerticalScrollIndicator={false}
+        contentOffset={{ x: 0, y: initialScrollY }}
       >
-        <TimeGrid shifts={shifts} />
+        <TimeGrid shifts={shifts} onShiftPress={handleShiftPress} />
       </ScrollView>
     );
   };
@@ -121,14 +172,18 @@ export default function RosterScreen() {
         onSelectDate={setSelectedDate}
       />
 
-      <View style={styles.content}>
-        <RoomSelector
-          room={`${locale.roster.room}1`}
-          onPress={() => console.log('Room selector pressed')}
-        />
+      <RoomSelector
+        room={`${locale.roster.room}1`}
+        onPress={() => console.log('Room selector pressed')}
+      />
 
-        {renderContent()}
-      </View>
+      {renderContent()}
+
+      <ShiftDetailsBottomSheet
+        ref={bottomSheetRef}
+        data={selectedShiftDetails}
+        onClose={handleCloseBottomSheet}
+      />
     </SafeAreaView>
   );
 }
@@ -144,10 +199,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.xl,
     paddingBottom: spacing.md,
-  },
-  content: {
-    flex: 1,
-    paddingTop: spacing.lg,
   },
   scrollView: {
     flex: 1,

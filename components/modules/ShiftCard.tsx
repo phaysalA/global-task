@@ -1,27 +1,33 @@
 import React from 'react';
-import { View, StyleSheet, Image, useWindowDimensions } from 'react-native';
+import {
+  StyleSheet,
+  Image,
+  useWindowDimensions,
+  TouchableOpacity,
+  View,
+  ImageSourcePropType,
+} from 'react-native';
 
 import { Text } from '../design-system';
 import { useThemeStyle } from '../theme/useThemeStyle';
 import { spacing, borderRadius } from '@/constants/spacing';
 
-type ShiftCardProps = {
+type Shift = {
+  id: string;
   title: string;
   timeRange: string;
   userName: string;
   userRole: string;
-  avatarUrl?: string;
+  avatarUrl?: ImageSourcePropType;
   variant?: 'blue' | 'orange';
 };
 
-export const ShiftCard = ({
-  title,
-  timeRange,
-  userName,
-  userRole,
-  avatarUrl,
-  variant = 'blue',
-}: ShiftCardProps) => {
+type ShiftCardProps = {
+  shift: Shift;
+  onPress?: () => void;
+};
+
+export const ShiftCard = ({ shift, onPress }: ShiftCardProps) => {
   const { c } = useThemeStyle();
   const { width } = useWindowDimensions();
 
@@ -40,10 +46,10 @@ export const ShiftCard = ({
     },
   };
 
-  const colors = variantColors[variant];
+  const colors = variantColors[shift.variant || 'blue'];
 
   return (
-    <View
+    <TouchableOpacity
       style={[
         styles.container,
         {
@@ -51,42 +57,46 @@ export const ShiftCard = ({
           borderLeftColor: colors.border,
         },
       ]}
+      onPress={onPress}
+      activeOpacity={0.7}
     >
       <View style={styles.content}>
         <Text.Body1 style={{ color: c.textPrimary, marginBottom: spacing.sm }}>
-          {title}
+          {shift.title}
         </Text.Body1>
-        <View style={styles.userInfo}>
-          {avatarUrl && (
-            <Image
-              source={{ uri: avatarUrl }}
-              style={[styles.avatar, { width: avatarSize, height: avatarSize }]}
-            />
-          )}
-          <View style={styles.userDetails}>
-            <Text.Body2 style={{ color: c.textPrimary }}>{userName}</Text.Body2>
-            <Text.Caption1 style={{ color: c.textTertiary }}>
-              {userRole}
-            </Text.Caption1>
-          </View>
-        </View>
+        <Text.Body2 style={{ color: colors.time }}>
+          {shift.timeRange}
+        </Text.Body2>
       </View>
-      <Text.Body2 style={{ color: colors.time }}>{timeRange}</Text.Body2>
-    </View>
+
+      <View style={styles.userInfo}>
+        {shift.avatarUrl && (
+          <Image
+            source={shift.avatarUrl}
+            style={[styles.avatar, { width: avatarSize, height: avatarSize }]}
+          />
+        )}
+        <Text.Body2 style={{ color: c.textPrimary }}>
+          {shift.userName}
+        </Text.Body2>
+        <Text.Caption1 style={{ color: c.textTertiary }}>
+          {shift.userRole}
+        </Text.Caption1>
+      </View>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     padding: spacing.md,
     borderRadius: borderRadius.md,
     borderLeftWidth: 3,
+    gap: spacing.lg,
   },
   content: {
-    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   userInfo: {
     flexDirection: 'row',
