@@ -68,7 +68,7 @@ export const ShiftDetailsBottomSheet = forwardRef<
 >(({ data, onClose }, ref) => {
   const { c } = useThemeStyle();
   const bottomSheetRef = useRef<BottomSheetModal>(null);
-  const snapPoints = useMemo(() => ['85%', '90%'], []);
+  const snapPoints = useMemo(() => ['80%', '95%'], []);
 
   useImperativeHandle(ref, () => ({
     show: () => {

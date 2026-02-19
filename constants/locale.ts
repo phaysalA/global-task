@@ -24,6 +24,15 @@ export const locale = {
     publications: 'Publications',
     profile: 'Profile',
   },
+  home: {
+    welcomeBack: 'Welcome back 👋',
+    subtitle: 'Start exploring publications',
+    searchPlaceholder: 'Search publications',
+    latestPublications: 'Latest publications',
+    readTime: 'mins',
+    loading: 'Loading publications...',
+    error: 'Failed to load publications',
+  },
   publications: {
     loading: 'Loading publications...',
     errorTitle: 'Could not load publications',

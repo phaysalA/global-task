@@ -18,7 +18,7 @@ export const LoadingState = ({
 
   return (
     <View style={styles.container}>
-      <ActivityIndicator size={size} color={c.accentBlue} />
+      <ActivityIndicator size={size} color={c.accentPurple} />
       {message && (
         <Text.Body2 style={[styles.message, { color: c.textSecondary }]}>
           {message}

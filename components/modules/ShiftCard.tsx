@@ -61,9 +61,11 @@ export const ShiftCard = ({ shift, onPress }: ShiftCardProps) => {
       activeOpacity={0.7}
     >
       <View style={styles.content}>
-        <Text.Body1 style={{ color: c.textPrimary, marginBottom: spacing.sm }}>
+        <Text.Caption3
+          style={{ color: c.textPrimary, marginBottom: spacing.sm }}
+        >
           {shift.title}
-        </Text.Body1>
+        </Text.Caption3>
         <Text.Body2 style={{ color: colors.time }}>
           {shift.timeRange}
         </Text.Body2>

@@ -26,19 +26,14 @@ import {
 import { ModalStackParams } from '@/components/modals';
 import { spacing } from '@/constants/spacing';
 import { locale } from '@/constants/locale';
-import {
-  mockTimeSlotsByDate,
-  type Shift,
-  type ShiftDetailsData,
-} from '../../constants/mockData';
+import { type Shift, type ShiftDetailsData } from '../../constants/mockData';
 import {
   generateDatesForMonth,
   getCurrentMonthYear,
   getCurrentDay,
 } from '@/utils/dateUtils';
 import { calculateCurrentTimePosition } from '@/utils/timeUtils';
-
-type LoadingStatus = 'idle' | 'loading' | 'error' | 'success';
+import { useShifts } from '@/api/hooks/useShifts';
 
 export default function RosterScreen() {
   const { c } = useThemeStyle();
@@ -50,24 +45,20 @@ export default function RosterScreen() {
   const [selectedDate, setSelectedDate] = useState(getCurrentDay());
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
   const [selectedYear, setSelectedYear] = useState(currentYear);
-  const [status, setStatus] = useState<LoadingStatus>('success');
   const [selectedShiftDetails, setSelectedShiftDetails] =
     useState<ShiftDetailsData | null>(null);
+
+  const { shifts, isLoading, error, refetch } = useShifts({
+    date: selectedDate,
+  });
 
   const dates = useMemo(
     () => generateDatesForMonth(selectedMonth, selectedYear),
     [selectedMonth, selectedYear]
   );
 
-  const shifts = mockTimeSlotsByDate[selectedDate] || [];
-
   const slotHeight = Math.max(110, height * 0.14);
   const initialScrollY = calculateCurrentTimePosition(6, 22, slotHeight);
-
-  const handleRetry = () => {
-    setStatus('loading');
-    setTimeout(() => setStatus('success'), 1000);
-  };
 
   const handleMonthSelect = (month: number, year: number) => {
     setSelectedMonth(month);
@@ -114,17 +105,17 @@ export default function RosterScreen() {
   };
 
   const renderContent = () => {
-    if (status === 'loading') {
+    if (isLoading) {
       return <LoadingState message={locale.roster.loading} />;
     }
 
-    if (status === 'error') {
+    if (error) {
       return (
         <ErrorState
           title={locale.roster.errorTitle}
           message={locale.roster.errorMessage}
           retryLabel={locale.roster.retry}
-          onRetry={handleRetry}
+          onRetry={refetch}
         />
       );
     }

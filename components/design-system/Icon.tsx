@@ -15,6 +15,7 @@ import {
   GearSixIcon,
   HouseIcon,
   ListIcon,
+  MagnifyingGlassIcon,
   PlusIcon,
   UserCircleIcon,
   XIcon,
@@ -32,6 +33,7 @@ import UserSelectedCustom from '@/assets/icons/user-selected.svg';
 import PublicationsCustom from '@/assets/icons/publications.svg';
 import PublicationsSelectedCustom from '@/assets/icons/publications-selected.svg';
 import RoomsCustom from '@/assets/icons/rooms.svg';
+import SearchCustom from '@/assets/icons/search.svg';
 
 import { spacing } from '@/constants/spacing';
 
@@ -49,6 +51,7 @@ const availableIcons = {
   GearSix: GearSixIcon,
   House: HouseIcon,
   List: ListIcon,
+  MagnifyingGlass: MagnifyingGlassIcon,
   Plus: PlusIcon,
   UserCircle: UserCircleIcon,
   DotsThreeVertical: DotsThreeVerticalIcon,
@@ -63,6 +66,7 @@ const availableIcons = {
   PublicationsCustom,
   PublicationsSelectedCustom,
   RoomsCustom,
+  SearchCustom,
 };
 
 type IconName = keyof typeof availableIcons;

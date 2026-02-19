@@ -74,6 +74,13 @@ export const Typography = StyleSheet.create({
     lineHeight: 16,
     letterSpacing: 0.2,
   },
+  Caption3: {
+    fontFamily: fontFamily.medium,
+    fontWeight: '600',
+    fontSize: 14,
+    lineHeight: 16,
+    letterSpacing: 0.2,
+  },
 });
 
 export type TextType = keyof typeof Typography;
@@ -124,5 +131,8 @@ export const Text = {
   )),
   Caption2: React.forwardRef<RNText, TextProps>((props, ref) => (
     <AppText {...props} ref={ref} type="Caption2" />
+  )),
+  Caption3: React.forwardRef<RNText, TextProps>((props, ref) => (
+    <AppText {...props} ref={ref} type="Caption3" />
   )),
 } satisfies Record<TextType, React.FC<TextProps>>;
